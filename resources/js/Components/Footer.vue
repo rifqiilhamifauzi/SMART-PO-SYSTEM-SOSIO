@@ -1,6 +1,7 @@
 <script setup>
 import { Link } from '@inertiajs/vue3';
-import { UtensilsCrossed, MapPin, Phone, Mail, ShieldCheck, Clock, Heart } from 'lucide-vue-next';
+import { MapPin, Phone, Mail, ShieldCheck, Clock, Heart } from 'lucide-vue-next';
+import BrandLogoIcon from '@/Components/BrandLogoIcon.vue';
 </script>
 
 <template>
@@ -11,8 +12,8 @@ import { UtensilsCrossed, MapPin, Phone, Mail, ShieldCheck, Clock, Heart } from 
                 <!-- Brand & Campus Bio -->
                 <div class="lg:col-span-2 space-y-4">
                     <div class="flex items-center gap-2.5">
-                        <div class="w-10 h-10 rounded-xl bg-emerald-600 flex items-center justify-center text-white font-black shadow-lg shadow-emerald-900/30">
-                            <UtensilsCrossed class="w-5 h-5 text-white" />
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#145C47] to-[#2E8B68] flex items-center justify-center text-white font-black shadow-lg shadow-emerald-900/30">
+                            <BrandLogoIcon icon-class="w-5 h-5 text-white" />
                         </div>
                         <div>
                             <span class="font-extrabold text-lg text-white tracking-tight">Smart<span class="text-emerald-400">PO</span></span>

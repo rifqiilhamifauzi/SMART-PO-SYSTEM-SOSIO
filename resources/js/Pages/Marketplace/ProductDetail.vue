@@ -342,7 +342,7 @@ const addToCart = () => {
             <!-- Related Products Section -->
             <div v-if="relatedProducts.length > 0" class="space-y-4">
                 <h3 class="text-lg font-extrabold text-slate-900">Menu Lainnya dari {{ store.name }}</h3>
-                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5 lg:gap-6">
                     <ProductCard
                         v-for="rel in relatedProducts"
                         :key="rel.id"

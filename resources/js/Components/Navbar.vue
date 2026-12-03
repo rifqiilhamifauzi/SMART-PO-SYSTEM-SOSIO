@@ -14,10 +14,11 @@ import {
     LayoutDashboard,
     ClipboardList,
     ShieldAlert,
+    ShieldCheck,
     LogOut,
-    Sparkles,
-    UtensilsCrossed
+    Sparkles
 } from 'lucide-vue-next';
+import BrandLogoIcon from '@/Components/BrandLogoIcon.vue';
 
 const page = usePage();
 const auth = computed(() => page.props.auth || {});
@@ -40,49 +41,36 @@ const toggleUserDropdown = () => {
 
 <template>
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 transition-all">
-        <!-- Top Campus Identity Banner -->
-        <div class="bg-emerald-950 text-white text-[11px] py-1 px-4 text-center sm:text-left flex items-center justify-between">
-            <div class="max-w-7xl mx-auto w-full flex items-center justify-between">
-                <span class="flex items-center gap-1.5 font-medium tracking-wide">
-                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                    Platform Pre-Order Resmi Lingkungan UIN Sunan Gunung Djati Bandung
-                </span>
-                <span class="hidden sm:inline-block text-emerald-200/80 font-normal">
-                    Pesan Makanan & Belanja Kampus Tanpa Antre
-                </span>
-            </div>
-        </div>
-
         <!-- Main Navigation Bar -->
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between gap-2 sm:gap-3 h-14 sm:h-16">
                 <!-- Brand / Logo -->
-                <div class="flex items-center gap-6">
-                    <Link :href="route('home')" class="flex items-center gap-2.5 group">
-                        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-800 to-emerald-600 flex items-center justify-center text-white shadow-md shadow-emerald-900/20 group-hover:scale-105 transition-transform">
-                            <UtensilsCrossed class="w-5 h-5 text-white" />
+                <div class="flex items-center gap-3 lg:gap-5 shrink-0">
+                    <Link :href="route('home')" class="flex items-center gap-2 sm:gap-2.5 group shrink-0">
+                        <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-[#145C47] to-[#2E8B68] flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition-transform shrink-0">
+                            <BrandLogoIcon icon-class="w-4 h-4 sm:w-5 sm:h-5 text-white" />
                         </div>
-                        <div>
+                        <div class="shrink-0">
                             <div class="flex items-center gap-1.5">
-                                <span class="font-black text-lg text-slate-900 tracking-tight leading-none group-hover:text-emerald-800 transition-colors">
-                                    Smart<span class="text-emerald-700">PO</span>
+                                <span class="font-black text-base sm:text-lg text-slate-900 tracking-tight leading-none group-hover:text-emerald-800 transition-colors whitespace-nowrap">
+                                    Smart<span class="text-[#145C47]">PO</span>
                                 </span>
-                                <span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-emerald-100 text-emerald-800 uppercase tracking-wider">
+                                <span class="hidden sm:inline-block px-1.5 py-0.5 rounded text-[9px] font-bold bg-emerald-100 text-emerald-800 uppercase tracking-wider whitespace-nowrap">
                                     UIN SGD
                                 </span>
                             </div>
-                            <span class="text-[10px] text-slate-400 font-medium block mt-0.5 leading-none">
+                            <span class="hidden xl:block text-[10px] text-slate-400 font-medium mt-0.5 leading-none whitespace-nowrap">
                                 Campus Marketplace & PO System
                             </span>
                         </div>
                     </Link>
 
                     <!-- Desktop Nav Links -->
-                    <nav class="hidden md:flex items-center gap-1 ml-4">
+                    <nav class="hidden md:flex items-center gap-0.5 lg:gap-1 ml-1 lg:ml-3">
                         <Link
                             :href="route('home')"
                             :class="[
-                                'px-3 py-2 rounded-xl text-xs font-semibold transition-colors',
+                                'px-2.5 lg:px-3 py-2 rounded-xl text-xs font-semibold transition-colors whitespace-nowrap shrink-0',
                                 route().current('home')
                                     ? 'bg-emerald-50 text-emerald-800 font-bold'
                                     : 'text-slate-600 hover:text-emerald-700 hover:bg-slate-50'
@@ -93,31 +81,29 @@ const toggleUserDropdown = () => {
                         <Link
                             :href="route('marketplace.canteen')"
                             :class="[
-                                'px-3 py-2 rounded-xl text-xs font-semibold transition-colors flex items-center gap-1.5',
+                                'px-2.5 lg:px-3 py-2 rounded-xl text-xs font-semibold transition-colors whitespace-nowrap shrink-0',
                                 route().current('marketplace.canteen')
                                     ? 'bg-emerald-50 text-emerald-800 font-bold'
                                     : 'text-slate-600 hover:text-emerald-700 hover:bg-slate-50'
                             ]"
                         >
-                            <StoreIcon class="w-3.5 h-3.5 text-emerald-600" />
                             Kantin UIN SGD
                         </Link>
                         <Link
                             :href="route('marketplace.student')"
                             :class="[
-                                'px-3 py-2 rounded-xl text-xs font-semibold transition-colors flex items-center gap-1.5',
+                                'px-2.5 lg:px-3 py-2 rounded-xl text-xs font-semibold transition-colors whitespace-nowrap shrink-0',
                                 route().current('marketplace.student')
                                     ? 'bg-emerald-50 text-emerald-800 font-bold'
                                     : 'text-slate-600 hover:text-emerald-700 hover:bg-slate-50'
                             ]"
                         >
-                            <Sparkles class="w-3.5 h-3.5 text-amber-500" />
                             Student Marketplace
                         </Link>
                         <Link
                             :href="route('marketplace.products')"
                             :class="[
-                                'px-3 py-2 rounded-xl text-xs font-semibold transition-colors',
+                                'px-2.5 lg:px-3 py-2 rounded-xl text-xs font-semibold transition-colors whitespace-nowrap shrink-0',
                                 route().current('marketplace.products')
                                     ? 'bg-emerald-50 text-emerald-800 font-bold'
                                     : 'text-slate-600 hover:text-emerald-700 hover:bg-slate-50'
@@ -129,46 +115,47 @@ const toggleUserDropdown = () => {
                 </div>
 
                 <!-- Right Side Actions -->
-                <div class="flex items-center gap-2 sm:gap-3">
+                <div class="flex items-center gap-1 sm:gap-2 shrink-0">
                     <!-- Quick Role CTA Button for logged-in users -->
                     <Link
                         v-if="user && (user.is_super_admin || user.is_admin)"
                         :href="route('admin.dashboard')"
-                        class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-purple-700 text-white hover:bg-purple-800 transition-all shadow-xs"
+                        class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-purple-700 text-white hover:bg-purple-800 transition-all shadow-xs whitespace-nowrap shrink-0"
                     >
-                        <ShieldAlert class="w-3.5 h-3.5" />
+                        <ShieldAlert class="w-3.5 h-3.5 shrink-0" />
                         <span>Panel Admin</span>
                     </Link>
 
                     <Link
                         v-else-if="user && (user.is_seller_store || user.is_seller_student || user.is_seller || (user.store && user.store.status === 'active'))"
                         :href="route('seller.dashboard')"
-                        class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-800 text-white hover:bg-emerald-700 transition-all shadow-xs"
+                        class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#145C47] text-white hover:bg-emerald-800 transition-all shadow-xs whitespace-nowrap shrink-0"
                     >
-                        <StoreIcon class="w-3.5 h-3.5" />
+                        <StoreIcon class="w-3.5 h-3.5 shrink-0" />
                         <span>Dashboard Toko</span>
                     </Link>
 
                     <Link
                         v-else-if="user && user.has_pending_application"
                         :href="route('open-store.status')"
-                        class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100 transition-all shadow-xs"
+                        class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100 transition-all shadow-xs whitespace-nowrap shrink-0"
                     >
-                        <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+                        <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse shrink-0"></span>
                         <span>Status Pengajuan</span>
                     </Link>
 
                     <Link
                         v-else-if="user"
                         :href="route('open-store.create')"
-                        class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-800 text-white hover:bg-emerald-700 hover:shadow transition-all"
+                        class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#145C47] text-white hover:bg-emerald-800 hover:shadow transition-all whitespace-nowrap shrink-0"
                     >
-                        <StoreIcon class="w-3.5 h-3.5" />
+                        <StoreIcon class="w-3.5 h-3.5 shrink-0" />
                         <span>Buka Toko</span>
                     </Link>
 
-                    <!-- Search Link Shortcut -->
+                    <!-- Search Link Shortcut (hidden on home since hero has top search bar) -->
                     <Link
+                        v-if="!route().current('home')"
                         :href="route('marketplace.products')"
                         class="p-2 text-slate-500 hover:text-emerald-700 hover:bg-slate-100 rounded-xl transition-colors hidden sm:flex"
                         title="Cari Menu & Toko"
@@ -378,78 +365,117 @@ const toggleUserDropdown = () => {
             </div>
         </div>
 
-        <!-- Mobile Drawer Menu -->
-        <div v-if="mobileMenuOpen" class="md:hidden border-t border-slate-200 bg-white px-4 pt-2 pb-4 space-y-1">
-            <Link
-                :href="route('home')"
-                class="block px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-800"
-            >
-                Beranda
-            </Link>
-            <Link
-                :href="route('marketplace.canteen')"
-                class="block px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-800"
-            >
-                Kantin UIN Sunan Gunung Djati
-            </Link>
-            <Link
-                :href="route('marketplace.student')"
-                class="block px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-800"
-            >
-                Student Marketplace
-            </Link>
-            <Link
-                :href="route('marketplace.products')"
-                class="block px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-800"
-            >
-                Katalog Menu Pre-Order
-            </Link>
+        <!-- Mobile Dropdown Menu -->
+        <Transition
+            enter-active-class="transition duration-150 ease-out"
+            enter-from-class="opacity-0 -translate-y-2"
+            enter-to-class="opacity-100 translate-y-0"
+            leave-active-class="transition duration-100 ease-in"
+            leave-from-class="opacity-100 translate-y-0"
+            leave-to-class="opacity-0 -translate-y-2"
+        >
+            <div v-if="mobileMenuOpen" class="md:hidden border-t border-slate-200/80 bg-white/95 backdrop-blur-md px-4 pt-3 pb-4 space-y-1.5 shadow-lg">
+                <Link
+                    :href="route('home')"
+                    @click="mobileMenuOpen = false"
+                    :class="[
+                        'block px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-colors',
+                        route().current('home')
+                            ? 'bg-emerald-50 text-emerald-800 font-bold'
+                            : 'text-slate-700 hover:bg-slate-50 hover:text-emerald-800'
+                    ]"
+                >
+                    Beranda
+                </Link>
+                <Link
+                    :href="route('marketplace.canteen')"
+                    @click="mobileMenuOpen = false"
+                    :class="[
+                        'block px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-colors',
+                        route().current('marketplace.canteen')
+                            ? 'bg-emerald-50 text-emerald-800 font-bold'
+                            : 'text-slate-700 hover:bg-slate-50 hover:text-emerald-800'
+                    ]"
+                >
+                    Kantin UIN SGD
+                </Link>
+                <Link
+                    :href="route('marketplace.student')"
+                    @click="mobileMenuOpen = false"
+                    :class="[
+                        'block px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-colors',
+                        route().current('marketplace.student')
+                            ? 'bg-emerald-50 text-emerald-800 font-bold'
+                            : 'text-slate-700 hover:bg-slate-50 hover:text-emerald-800'
+                    ]"
+                >
+                    Student Marketplace
+                </Link>
+                <Link
+                    :href="route('marketplace.products')"
+                    @click="mobileMenuOpen = false"
+                    :class="[
+                        'block px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-colors',
+                        route().current('marketplace.products')
+                            ? 'bg-emerald-50 text-emerald-800 font-bold'
+                            : 'text-slate-700 hover:bg-slate-50 hover:text-emerald-800'
+                    ]"
+                >
+                    Katalog Produk
+                </Link>
 
-            <div v-if="user" class="pt-2 border-t border-slate-100 space-y-1">
-                <Link
-                    :href="route('orders.index')"
-                    class="block px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50"
-                >
-                    Pesanan Saya
-                </Link>
-                <Link
-                    v-if="user.is_seller_store || user.is_seller_student || user.is_seller || (user.store && user.store.status === 'active')"
-                    :href="route('seller.dashboard')"
-                    class="block px-3 py-2 rounded-xl text-sm font-semibold text-emerald-800 bg-emerald-50"
-                >
-                    Dashboard Toko Saya
-                </Link>
-                <Link
-                    v-else-if="user.has_pending_application"
-                    :href="route('open-store.status')"
-                    class="block px-3 py-2 rounded-xl text-sm font-semibold text-amber-800 bg-amber-50"
-                >
-                    Status Pengajuan Toko
-                </Link>
-                <Link
-                    v-else
-                    :href="route('open-store.create')"
-                    class="block px-3 py-2 rounded-xl text-sm font-semibold text-emerald-800 hover:bg-emerald-50"
-                >
-                    Buka Toko Pre-Order
-                </Link>
-
-                <template v-if="user.is_super_admin || user.is_admin">
+                <div v-if="user" class="pt-2 mt-2 border-t border-slate-100 space-y-1">
                     <Link
-                        :href="route('admin.dashboard')"
-                        class="block px-3 py-2 rounded-xl text-sm font-semibold text-purple-800 bg-purple-50"
+                        :href="route('orders.index')"
+                        @click="mobileMenuOpen = false"
+                        class="block px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-50"
                     >
-                        Panel Administrator
+                        Pesanan Saya
                     </Link>
                     <Link
-                        :href="route('admin.seller-applications.index')"
-                        class="block px-3 py-2 rounded-xl text-sm font-semibold text-purple-800 hover:bg-purple-50"
+                        v-if="user.is_seller_store || user.is_seller_student || user.is_seller || (user.store && user.store.status === 'active')"
+                        :href="route('seller.dashboard')"
+                        @click="mobileMenuOpen = false"
+                        class="block px-3.5 py-2.5 rounded-xl text-xs font-semibold text-emerald-800 bg-emerald-50"
                     >
-                        Verifikasi Buka Toko
+                        Dashboard Toko Saya
                     </Link>
-                </template>
+                    <Link
+                        v-else-if="user.has_pending_application"
+                        :href="route('open-store.status')"
+                        @click="mobileMenuOpen = false"
+                        class="block px-3.5 py-2.5 rounded-xl text-xs font-semibold text-amber-800 bg-amber-50"
+                    >
+                        Status Pengajuan Toko
+                    </Link>
+                    <Link
+                        v-else
+                        :href="route('open-store.create')"
+                        @click="mobileMenuOpen = false"
+                        class="block px-3.5 py-2.5 rounded-xl text-xs font-semibold text-emerald-800 hover:bg-emerald-50"
+                    >
+                        Buka Toko Pre-Order
+                    </Link>
+
+                    <template v-if="user.is_super_admin || user.is_admin">
+                        <Link
+                            :href="route('admin.dashboard')"
+                            @click="mobileMenuOpen = false"
+                            class="block px-3.5 py-2.5 rounded-xl text-xs font-semibold text-purple-800 bg-purple-50"
+                        >
+                            Panel Administrator
+                        </Link>
+                        <Link
+                            :href="route('admin.seller-applications.index')"
+                            @click="mobileMenuOpen = false"
+                            class="block px-3.5 py-2.5 rounded-xl text-xs font-semibold text-purple-800 hover:bg-purple-50"
+                        >
+                            Verifikasi Buka Toko
+                        </Link>
+                    </template>
+                </div>
             </div>
-        </div>
+        </Transition>
     </header>
 </template>
 

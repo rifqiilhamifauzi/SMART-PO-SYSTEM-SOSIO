@@ -1,25 +1,20 @@
 <script setup>
-import { Link } from '@inertiajs/vue3';
+import { ref, computed, onMounted, onBeforeUnmount } from 'vue';
+import { Link, router } from '@inertiajs/vue3';
 import AppLayout from '@/Layouts/AppLayout.vue';
 import ProductCard from '@/Components/ProductCard.vue';
 import StoreCard from '@/Components/StoreCard.vue';
 import {
-    Store,
-    Sparkles,
-    Clock,
-    ShieldCheck,
-    MessageSquare,
-    ShoppingBag,
+    Search,
     ArrowRight,
     MapPin,
-    CheckCircle2,
-    Utensils,
-    Coffee,
+    ChevronDown,
     ChevronRight,
-    Award
+    UtensilsCrossed,
+    Star
 } from 'lucide-vue-next';
 
-defineProps({
+const props = defineProps({
     canteenStores: {
         type: Array,
         default: () => [],
@@ -45,171 +40,280 @@ defineProps({
         default: () => ({}),
     },
 });
+
+const heroSearch = ref('');
+const categoryDropdownOpen = ref(false);
+const categoryDropdownRef = ref(null);
+
+const heroProducts = computed(() => props.featuredProducts.slice(0, 2));
+
+const formatPrice = (price) => {
+    return new Intl.NumberFormat('id-ID', {
+        style: 'currency',
+        currency: 'IDR',
+        maximumFractionDigits: 0,
+    }).format(price);
+};
+
+const submitHeroSearch = () => {
+    router.get(route('marketplace.products'), {
+        search: heroSearch.value.trim() || undefined,
+    });
+};
+
+const handleClickOutside = (event) => {
+    if (categoryDropdownRef.value && !categoryDropdownRef.value.contains(event.target)) {
+        categoryDropdownOpen.value = false;
+    }
+};
+
+onMounted(() => {
+    document.addEventListener('click', handleClickOutside);
+});
+
+onBeforeUnmount(() => {
+    document.removeEventListener('click', handleClickOutside);
+});
 </script>
 
 <template>
     <AppLayout title="Smart Pre-Ordering System - Marketplace Kampus UIN SGD Bandung">
-        <!-- Hero Section -->
-        <section class="relative overflow-hidden bg-gradient-to-b from-emerald-950 via-emerald-900 to-emerald-800 text-white pt-12 pb-24 md:py-24">
-            <!-- Decorative background elements -->
-            <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#2E8B68_1px,transparent_1px)] [background-size:20px_20px] pointer-events-none"></div>
-            <div class="absolute -top-40 -right-40 w-96 h-96 rounded-full bg-emerald-500/20 blur-3xl pointer-events-none"></div>
-            <div class="absolute -bottom-40 -left-40 w-96 h-96 rounded-full bg-emerald-300/10 blur-3xl pointer-events-none"></div>
+        <!-- Unified Above-the-Fold Hero & Categories Section -->
+        <section class="relative overflow-hidden bg-gradient-to-b from-[#F2FAF6] via-[#F8FAFC] to-white border-b border-slate-200/70 py-5 sm:py-7 lg:py-8 lg:min-h-[min(calc(100dvh-4rem),840px)] lg:flex lg:flex-col lg:justify-center">
+            <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 space-y-5 sm:space-y-7 lg:space-y-8">
+                <!-- Top Marketplace Search Bar -->
+                <form
+                    @submit.prevent="submitHeroSearch"
+                    class="max-w-3xl mx-auto bg-white rounded-xl sm:rounded-2xl p-1 sm:p-1.5 border border-slate-200/90 shadow-xs sm:shadow-sm focus-within:border-[#145C47] focus-within:ring-2 focus-within:ring-[#145C47]/15 flex items-center gap-1.5 sm:gap-2 transition-all"
+                >
+                    <div class="relative flex-1 flex items-center min-w-0">
+                        <Search class="w-4 h-4 text-slate-400 ml-3 shrink-0" />
+                        <input
+                            v-model="heroSearch"
+                            type="text"
+                            placeholder="Cari menu, kopi, atau toko..."
+                            class="w-full border-0 bg-transparent text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 focus:ring-0 py-2 sm:py-2.5 px-2.5"
+                        />
+                    </div>
+                    <button
+                        type="submit"
+                        class="px-4 sm:px-5 py-2 sm:py-2.5 rounded-lg sm:rounded-xl bg-[#145C47] hover:bg-[#0F4736] text-white text-xs sm:text-sm font-semibold transition-colors shrink-0 active:scale-[0.98]"
+                    >
+                        <span class="sm:hidden">Cari</span>
+                        <span class="hidden sm:inline">Cari Menu</span>
+                    </button>
+                </form>
 
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                    <!-- Left: Hero Headline & CTA -->
-                    <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-                        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-800/80 border border-emerald-600/50 text-emerald-200 text-xs font-semibold backdrop-blur-md">
-                            <Award class="w-3.5 h-3.5 text-emerald-300" />
-                            <span>Pusat Inovasi & Wirausaha Kampus UIN Sunan Gunung Djati Bandung</span>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-stretch">
+                    <!-- Left: Marketplace Intro + Two Channel Cards -->
+                    <div class="lg:col-span-6 flex flex-col justify-between gap-4 sm:gap-6">
+                        <div class="space-y-3 sm:space-y-4">
+                            <div class="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-white border border-slate-200/80 shadow-2xs text-[10px] sm:text-[11px] font-semibold text-slate-700">
+                                <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#145C47] shrink-0"></span>
+                                <span>Pre-Order Kantin &amp; Produk Mahasiswa UIN SGD</span>
+                            </div>
+
+                            <h1 class="text-[26px] sm:text-4xl lg:text-[42px] xl:text-[44px] font-extrabold text-slate-900 tracking-tight leading-[1.14] text-balance">
+                                Pesan Makanan &amp; Produk Kampus
+                                <span class="text-[#145C47]">Lebih Cepat Tanpa Antre.</span>
+                            </h1>
                         </div>
 
-                        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight">
-                            Pesan Makanan & Belanja Kampus
-                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-200 via-teal-100 to-emerald-400">
-                                Lebih Cepat Tanpa Antre
-                            </span>
-                        </h1>
-
-                        <p class="text-sm sm:text-base text-emerald-100/90 leading-relaxed max-w-2xl mx-auto lg:mx-0">
-                            Smart Pre-Ordering System mempermudah civitas akademika UIN SGD memesan menu kantin favorit serta mendukung kemandirian produk bisnis mahasiswa melalui sistem Pre-Order terjadwal.
-                        </p>
-
-                        <!-- CTA Buttons -->
-                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+                        <!-- Two Clean Marketplace Channel Cards (Aligned Bottom-Left on Desktop, 2-col on Mobile) -->
+                        <div class="grid grid-cols-2 gap-2.5 sm:gap-3">
                             <Link
                                 :href="route('marketplace.canteen')"
-                                class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-white text-emerald-900 font-bold text-sm shadow-xl shadow-emerald-950/20 hover:bg-emerald-50 hover:scale-105 transition-all duration-200"
+                                class="group bg-white hover:bg-emerald-50/40 rounded-xl sm:rounded-2xl p-3 sm:p-4 lg:p-4.5 border border-slate-200/80 hover:border-emerald-300 shadow-xs transition-all flex items-center justify-between gap-2 sm:gap-3"
                             >
-                                <Store class="w-4 h-4 text-emerald-700" />
-                                Pesan di Kantin UIN
+                                <div class="min-w-0">
+                                    <span class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-[#145C47] block">
+                                        {{ stats.canteen_stores || 0 }} Kios Kantin
+                                    </span>
+                                    <h3 class="text-xs sm:text-sm font-bold text-slate-900 mt-0.5 group-hover:text-[#145C47] transition-colors truncate">
+                                        Kantin UIN
+                                    </h3>
+                                    <p class="text-[10px] sm:text-[11px] text-slate-500 mt-0.5 truncate">
+                                        Merah, Kampus 1 &amp; 2
+                                    </p>
+                                </div>
+                                <div class="w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-emerald-50 text-[#145C47] flex items-center justify-center shrink-0 group-hover:bg-[#145C47] group-hover:text-white transition-colors">
+                                    <ChevronRight class="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                                </div>
                             </Link>
 
                             <Link
                                 :href="route('marketplace.student')"
-                                class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-emerald-700/80 hover:bg-emerald-700 text-white font-bold text-sm border border-emerald-500/50 backdrop-blur-md hover:scale-105 transition-all duration-200"
+                                class="group bg-white hover:bg-amber-50/40 rounded-xl sm:rounded-2xl p-3 sm:p-4 lg:p-4.5 border border-slate-200/80 hover:border-amber-300 shadow-xs transition-all flex items-center justify-between gap-2 sm:gap-3"
                             >
-                                <Sparkles class="w-4 h-4 text-amber-300" />
-                                Student Marketplace
+                                <div class="min-w-0">
+                                    <span class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-amber-600 block">
+                                        {{ stats.student_stores || 0 }} Toko Mhs
+                                    </span>
+                                    <h3 class="text-xs sm:text-sm font-bold text-slate-900 mt-0.5 group-hover:text-amber-700 transition-colors truncate">
+                                        Student Market
+                                    </h3>
+                                    <p class="text-[10px] sm:text-[11px] text-slate-500 mt-0.5 truncate">
+                                        Kuliner &amp; produk kreatif
+                                    </p>
+                                </div>
+                                <div class="w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0 group-hover:bg-amber-500 group-hover:text-white transition-colors">
+                                    <ChevronRight class="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                                </div>
                             </Link>
                         </div>
+                    </div>
 
-                        <!-- Mini Highlights Ticker -->
-                        <div class="grid grid-cols-3 gap-4 pt-6 border-t border-emerald-700/50 text-left">
-                            <div>
-                                <span class="block text-2xl font-black text-white">{{ stats.total_stores || 6 }}+</span>
-                                <span class="text-xs text-emerald-200/80">Kios & Toko Aktif</span>
-                            </div>
-                            <div>
-                                <span class="block text-2xl font-black text-white">{{ stats.total_products || 20 }}+</span>
-                                <span class="text-xs text-emerald-200/80">Pilihan Menu PO</span>
-                            </div>
-                            <div>
-                                <span class="block text-2xl font-black text-white">100%</span>
-                                <span class="text-xs text-emerald-200/80">Terverifikasi Kampus</span>
-                            </div>
+                    <!-- Right: Visual Food & Goods Showcase -->
+                    <div class="lg:col-span-6 flex">
+                        <div v-if="heroProducts.length > 0" class="grid grid-cols-2 gap-2.5 sm:gap-3.5 w-full">
+                            <Link
+                                v-for="item in heroProducts"
+                                :key="item.id"
+                                :href="route('marketplace.product', [item.store.slug, item.slug])"
+                                class="group bg-white rounded-xl sm:rounded-2xl border border-slate-200/80 hover:border-emerald-300 shadow-xs hover:shadow-md transition-all overflow-hidden flex flex-col h-full"
+                            >
+                                <div class="relative aspect-[4/3] bg-slate-100 overflow-hidden shrink-0">
+                                    <img
+                                        v-if="item.image"
+                                        :src="item.image.startsWith('http') ? item.image : `/storage/${item.image}`"
+                                        :alt="item.name"
+                                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                    />
+                                    <div v-else class="w-full h-full bg-emerald-50 flex items-center justify-center text-emerald-700/40">
+                                        <UtensilsCrossed class="w-7 h-7 sm:w-8 sm:h-8" />
+                                    </div>
+                                    <span class="absolute top-1.5 left-1.5 sm:top-2.5 sm:left-2.5 px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-semibold bg-white/95 text-slate-800 shadow-xs backdrop-blur-xs">
+                                        {{ item.store.type === 'canteen' ? 'Kantin UIN' : 'Student Store' }}
+                                    </span>
+                                </div>
+                                <div class="p-2.5 sm:p-3.5 flex-1 flex flex-col justify-between">
+                                    <div>
+                                        <p class="text-[10px] sm:text-[11px] text-slate-400 truncate">{{ item.store.name }}</p>
+                                        <h3 class="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-[#145C47] transition-colors line-clamp-1 mt-0.5">
+                                            {{ item.name }}
+                                        </h3>
+                                    </div>
+                                    <div class="mt-2 pt-2 border-t border-slate-100 flex items-center justify-between gap-1.5">
+                                        <span class="text-xs sm:text-base font-extrabold text-[#145C47] tabular-nums">
+                                            {{ formatPrice(item.price) }}
+                                        </span>
+                                        <span class="inline-flex items-center gap-1 text-[10px] sm:text-xs font-semibold text-slate-600">
+                                            <Star class="w-3 h-3 sm:w-3.5 sm:h-3.5 text-amber-400 fill-amber-400" />
+                                            {{ Number(item.rating_avg || 0).toFixed(1) }}
+                                        </span>
+                                    </div>
+                                </div>
+                            </Link>
                         </div>
                     </div>
+                </div>
 
-                    <!-- Right: Two Marketplace Gateway Cards -->
-                    <div class="lg:col-span-5 space-y-4">
-                        <!-- Card 1: UIN Canteen Marketplace -->
+                <!-- Categories Strip (Integrated cleanly inside initial viewport) -->
+                <div class="bg-white rounded-2xl p-2.5 sm:p-3 shadow-xs border border-slate-200/80">
+                    <!-- Desktop & Tablet: Clean & Simple Category Pills (No Icons) -->
+                    <div class="hidden md:flex flex-wrap items-center justify-center gap-2">
                         <Link
-                            :href="route('marketplace.canteen')"
-                            class="group block p-6 rounded-3xl bg-white/10 hover:bg-white/15 border border-white/20 backdrop-blur-md transition-all duration-300 hover:shadow-2xl hover:border-emerald-300/60"
+                            :href="route('marketplace.products')"
+                            class="px-4 py-2 rounded-xl bg-[#145C47] text-white text-xs font-semibold hover:bg-[#0F4736] transition-colors"
                         >
-                            <div class="flex items-start justify-between">
-                                <div class="w-12 h-12 rounded-2xl bg-emerald-600 flex items-center justify-center text-white shadow-lg shadow-emerald-950/30 group-hover:scale-110 transition-transform">
-                                    <Store class="w-6 h-6 text-white" />
-                                </div>
-                                <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">
-                                    Pujasera Kampus
+                            Semua Menu
+                        </Link>
+                        <Link
+                            v-for="cat in categories"
+                            :key="cat.id"
+                            :href="route('marketplace.products', { category_id: cat.id })"
+                            class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-50/90 hover:bg-emerald-50 border border-slate-200/80 hover:border-emerald-300 text-xs transition-all group"
+                        >
+                            <span class="font-semibold text-slate-700 group-hover:text-emerald-900">{{ cat.name }}</span>
+                            <span class="text-[11px] font-medium text-slate-400 group-hover:text-emerald-700 tabular-nums">
+                                {{ cat.products_count || 0 }}
+                            </span>
+                        </Link>
+                    </div>
+
+                    <!-- Mobile: Simple, Clean & Modern Custom Dropdown -->
+                    <div ref="categoryDropdownRef" class="md:hidden relative">
+                        <button
+                            type="button"
+                            @click="categoryDropdownOpen = !categoryDropdownOpen"
+                            :aria-expanded="categoryDropdownOpen"
+                            class="w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-slate-50 hover:bg-slate-100/80 border border-slate-200/80 text-left transition-all focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-500"
+                        >
+                            <div class="min-w-0">
+                                <span class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400 leading-none mb-1">
+                                    Kategori Produk
+                                </span>
+                                <span class="block text-xs font-bold text-slate-800 truncate">
+                                    Pilih Kategori Menu
                                 </span>
                             </div>
-                            <h3 class="text-lg font-bold text-white mt-4 flex items-center gap-2 group-hover:text-emerald-200 transition-colors">
-                                UIN Canteen Marketplace
-                                <ChevronRight class="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                            </h3>
-                            <p class="text-xs text-emerald-100/80 mt-1.5 leading-relaxed">
-                                Pesan menu sarapan dan makan siang dari kios GSG, Rektorat, Saintek, dan SC. Makanan siap diambil begitu jam istirahat dimulai.
-                            </p>
-                            <div class="mt-4 flex items-center gap-3 text-xs text-emerald-300 font-semibold">
-                                <span>Kedai Kampus</span> &bull; <span>Kopi Sudut</span> &bull; <span>Bu Euis</span>
-                            </div>
-                        </Link>
+                            <ChevronDown
+                                class="w-4 h-4 text-slate-500 shrink-0 transition-transform duration-200"
+                                :class="{ 'rotate-180 text-emerald-700': categoryDropdownOpen }"
+                            />
+                        </button>
 
-                        <!-- Card 2: Student Marketplace -->
-                        <Link
-                            :href="route('marketplace.student')"
-                            class="group block p-6 rounded-3xl bg-white/10 hover:bg-white/15 border border-white/20 backdrop-blur-md transition-all duration-300 hover:shadow-2xl hover:border-amber-300/60"
+                        <Transition
+                            enter-active-class="transition duration-150 ease-out"
+                            enter-from-class="opacity-0 -translate-y-1.5 scale-[0.98]"
+                            enter-to-class="opacity-100 translate-y-0 scale-100"
+                            leave-active-class="transition duration-100 ease-in"
+                            leave-from-class="opacity-100 translate-y-0 scale-100"
+                            leave-to-class="opacity-0 -translate-y-1.5 scale-[0.98]"
                         >
-                            <div class="flex items-start justify-between">
-                                <div class="w-12 h-12 rounded-2xl bg-amber-500 flex items-center justify-center text-white shadow-lg shadow-amber-950/30 group-hover:scale-110 transition-transform">
-                                    <Sparkles class="w-6 h-6 text-white" />
-                                </div>
-                                <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold bg-amber-400/20 text-amber-200 border border-amber-300/30">
-                                    Karya Mahasiswa
-                                </span>
+                            <div
+                                v-if="categoryDropdownOpen"
+                                class="mt-2 rounded-2xl bg-white border border-slate-200/90 shadow-lg shadow-slate-900/5 overflow-hidden divide-y divide-slate-100"
+                            >
+                                <Link
+                                    :href="route('marketplace.products')"
+                                    @click="categoryDropdownOpen = false"
+                                    class="flex items-center justify-between px-4 py-3 text-xs font-bold text-emerald-800 bg-emerald-50/50 hover:bg-emerald-50 transition-colors"
+                                >
+                                    <span>Semua Kategori Menu</span>
+                                    <span class="text-[11px] font-semibold text-emerald-700">Lihat Semua</span>
+                                </Link>
+                                <Link
+                                    v-for="cat in categories"
+                                    :key="cat.id"
+                                    :href="route('marketplace.products', { category_id: cat.id })"
+                                    @click="categoryDropdownOpen = false"
+                                    class="flex items-center justify-between px-4 py-3 text-xs hover:bg-emerald-50/60 active:bg-emerald-50 transition-colors"
+                                >
+                                    <span class="font-semibold text-slate-700">{{ cat.name }}</span>
+                                    <span class="px-2 py-0.5 rounded-full bg-slate-100 text-[11px] font-medium text-slate-500 tabular-nums">
+                                        {{ cat.products_count || 0 }} Menu
+                                    </span>
+                                </Link>
                             </div>
-                            <h3 class="text-lg font-bold text-white mt-4 flex items-center gap-2 group-hover:text-amber-200 transition-colors">
-                                Student Marketplace
-                                <ChevronRight class="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                            </h3>
-                            <p class="text-xs text-emerald-100/80 mt-1.5 leading-relaxed">
-                                Platform wirausaha kreatif mahasiswa UIN SGD: Rice bowl higienis, aneka bakery & dessert box, merchandise prodi, hingga kriya kampus.
-                            </p>
-                            <div class="mt-4 flex items-center gap-3 text-xs text-amber-300 font-semibold">
-                                <span>Rifqi Food</span> &bull; <span>Sweet Corner</span> &bull; <span>Kreasi Mahasiswa</span>
-                            </div>
-                        </Link>
+                        </Transition>
                     </div>
                 </div>
-            </div>
-        </section>
-
-        <!-- Categories Strip -->
-        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-10 relative z-20">
-            <div class="bg-white rounded-3xl p-5 shadow-xl shadow-slate-900/5 border border-slate-200/80 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
-                <Link
-                    v-for="cat in categories"
-                    :key="cat.id"
-                    :href="route('marketplace.products', { category_id: cat.id })"
-                    class="flex items-center gap-3 p-3 rounded-2xl hover:bg-emerald-50/70 border border-transparent hover:border-emerald-200 transition-all group"
-                >
-                    <div class="w-10 h-10 rounded-xl bg-emerald-100/70 text-emerald-800 flex items-center justify-center shrink-0 group-hover:bg-emerald-700 group-hover:text-white transition-colors">
-                        <Utensils class="w-5 h-5" />
-                    </div>
-                    <div class="min-w-0">
-                        <h4 class="text-xs font-bold text-slate-800 group-hover:text-emerald-800 truncate">{{ cat.name }}</h4>
-                        <span class="text-[11px] text-slate-400 block">{{ cat.products_count || 0 }} Menu</span>
-                    </div>
-                </Link>
             </div>
         </section>
 
         <!-- Section: Featured Pre-Order Menu -->
-        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-14">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 sm:gap-4 mb-5 sm:mb-8">
                 <div>
-                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Paling Diminati</span>
-                    <h2 class="text-2xl font-black text-slate-900 tracking-tight mt-1">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-[#145C47]">Pilihan Hari Ini</span>
+                    <h2 class="text-lg sm:text-2xl font-extrabold text-slate-900 tracking-tight mt-0.5">
                         Menu Pre-Order Terpopuler Kampus
                     </h2>
-                    <p class="text-xs text-slate-500 mt-1">Pilihan menu favorit mahasiswa dan dosen yang selalu dipesan setiap hari</p>
+                    <p class="text-xs text-slate-500 mt-1">Menu makanan, minuman, dan produk yang siap dipesan sekarang</p>
                 </div>
 
                 <Link
                     :href="route('marketplace.products')"
-                    class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 hover:text-emerald-800 hover:underline"
+                    class="inline-flex items-center gap-1.5 text-xs font-bold text-[#145C47] hover:text-emerald-800 hover:underline self-start sm:self-auto"
                 >
                     Lihat Semua Menu PO
                     <ArrowRight class="w-4 h-4" />
                 </Link>
             </div>
 
-            <!-- Product Grid -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            <!-- Product Grid (2 columns on mobile, 3-4 on desktop) -->
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5 lg:gap-6">
                 <ProductCard
                     v-for="product in featuredProducts"
                     :key="product.id"
@@ -219,30 +323,41 @@ defineProps({
         </section>
 
         <!-- Section: UIN Canteen Stores Highlight -->
-        <section class="bg-emerald-50/50 border-y border-emerald-100/80 py-16">
+        <section class="bg-slate-50/80 border-y border-slate-200/70 py-8 sm:py-14">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 sm:gap-4 mb-4 sm:mb-6">
                     <div>
-                        <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 mb-2">
-                            <Store class="w-3.5 h-3.5" />
-                            Kios Resmi Kampus
-                        </div>
-                        <h2 class="text-2xl font-black text-slate-900 tracking-tight">
-                            Pujasera Kantin UIN Sunan Gunung Djati
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-[#145C47]">Kios Resmi Kampus</span>
+                        <h2 class="text-lg sm:text-2xl font-extrabold text-slate-900 tracking-tight mt-0.5">
+                            Kantin UIN Sunan Gunung Djati
                         </h2>
-                        <p class="text-xs text-slate-500 mt-1">Kantin Gedung GSG, Belakang Rektorat, Fakultas Saintek, dan Student Center</p>
+                        <p class="text-xs text-slate-500 mt-1">Pesan dari area Kantin Merah, Kantin Kampus 1, dan Kantin Kampus 2</p>
                     </div>
 
                     <Link
                         :href="route('marketplace.canteen')"
-                        class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 hover:text-emerald-800 hover:underline"
+                        class="inline-flex items-center gap-1.5 text-xs font-bold text-[#145C47] hover:text-emerald-800 hover:underline self-start sm:self-auto"
                     >
                         Jelajahi Semua Kantin
                         <ArrowRight class="w-4 h-4" />
                     </Link>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Quick Location Pills -->
+                <div v-if="locations.length > 0" class="flex flex-wrap items-center gap-2 mb-5 sm:mb-6">
+                    <Link
+                        v-for="loc in locations"
+                        :key="loc.id"
+                        :href="route('marketplace.canteen', { location_id: loc.id })"
+                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-slate-200/80 hover:border-emerald-300 text-xs font-medium text-slate-700 hover:text-[#145C47] transition-colors"
+                    >
+                        <MapPin class="w-3 h-3 text-[#145C47]" />
+                        <span>{{ loc.name }}</span>
+                        <span class="text-[10px] text-slate-400 tabular-nums">({{ loc.stores_count || 0 }})</span>
+                    </Link>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-5">
                     <StoreCard
                         v-for="store in canteenStores"
                         :key="store.id"
@@ -253,29 +368,26 @@ defineProps({
         </section>
 
         <!-- Section: Student Marketplace Highlight -->
-        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-14">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 sm:gap-4 mb-5 sm:mb-8">
                 <div>
-                    <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 mb-2">
-                        <Sparkles class="w-3.5 h-3.5" />
-                        Inkubator Wirausaha Muda
-                    </div>
-                    <h2 class="text-2xl font-black text-slate-900 tracking-tight">
-                        Student Marketplace & Entrepreneurship
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-amber-600">Wirausaha Mahasiswa</span>
+                    <h2 class="text-lg sm:text-2xl font-extrabold text-slate-900 tracking-tight mt-0.5">
+                        Student Marketplace
                     </h2>
-                    <p class="text-xs text-slate-500 mt-1">Dukung usaha mandiri rekan mahasiswa dari berbagai fakultas dan prodi</p>
+                    <p class="text-xs text-slate-500 mt-1">Aneka makanan rumahan, snack, dan produk kreatif karya mahasiswa terverifikasi KTM</p>
                 </div>
 
                 <Link
                     :href="route('marketplace.student')"
-                    class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 hover:text-emerald-800 hover:underline"
+                    class="inline-flex items-center gap-1.5 text-xs font-bold text-[#145C47] hover:text-emerald-800 hover:underline self-start sm:self-auto"
                 >
                     Lihat Semua Toko Mahasiswa
                     <ArrowRight class="w-4 h-4" />
                 </Link>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-5">
                 <StoreCard
                     v-for="store in studentStores"
                     :key="store.id"
@@ -284,91 +396,69 @@ defineProps({
             </div>
         </section>
 
-        <!-- Section: System Advantages / How Pre-Ordering Works -->
-        <section class="bg-white border-t border-slate-200/80 py-16">
+        <!-- Section: Simple 3-Step Pre-Order Flow -->
+        <section class="bg-slate-50/80 border-t border-slate-200/70 py-8 sm:py-14">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center max-w-2xl mx-auto mb-12">
-                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Kenapa Menggunakan Smart PO?</span>
-                    <h2 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight mt-1">
-                        Kemudahan Pemesanan di Lingkungan Kampus
+                <div class="max-w-xl mb-5 sm:mb-8">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-[#145C47]">Alur Pre-Order</span>
+                    <h2 class="text-lg sm:text-2xl font-extrabold text-slate-900 tracking-tight mt-0.5">
+                        Tiga Langkah Pesan Tanpa Antre
                     </h2>
-                    <p class="text-xs sm:text-sm text-slate-500 mt-2">
-                        Dirancang khusus untuk memecahkan masalah antrean jam makan siang dan memfasilitasi wirausaha mahasiswa.
-                    </p>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
-                    <div class="p-6 rounded-3xl bg-slate-50 border border-slate-100 space-y-3">
-                        <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold">
-                            <Clock class="w-6 h-6 text-emerald-700" />
-                        </div>
-                        <h3 class="font-bold text-sm text-slate-900">Bebas Antrean Padat</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-5">
+                    <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 space-y-1.5 sm:space-y-2">
+                        <span class="text-xs font-extrabold text-[#145C47] tabular-nums">01</span>
+                        <h3 class="font-bold text-sm text-slate-900">Pilih Menu &amp; Checkout</h3>
                         <p class="text-xs text-slate-500 leading-relaxed">
-                            Pesan dari ruang kelas atau kosan. Makanan siap diambil saat istirahat tanpa membuang waktu mengantre di kasir.
+                            Cari menu kantin atau toko mahasiswa, tentukan jumlah dan catatan khusus, lalu kirim pesanan sebelum jam istirahat.
                         </p>
                     </div>
 
-                    <div class="p-6 rounded-3xl bg-slate-50 border border-slate-100 space-y-3">
-                        <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold">
-                            <ShoppingBag class="w-6 h-6 text-emerald-700" />
-                        </div>
-                        <h3 class="font-bold text-sm text-slate-900">Multi-Toko Terpisah</h3>
+                    <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 space-y-1.5 sm:space-y-2">
+                        <span class="text-xs font-extrabold text-[#145C47] tabular-nums">02</span>
+                        <h3 class="font-bold text-sm text-slate-900">Pantau Estimasi Jam Siap</h3>
                         <p class="text-xs text-slate-500 leading-relaxed">
-                            Beli dari kantin dan toko mahasiswa sekaligus. Sistem otomatis memecah pesanan per kios agar pencatatan tetap akurat.
+                            Penjual mengonfirmasi pesanan dan mengatur estimasi jam siap (WIB). Anda juga bisa chat langsung dengan penjual.
                         </p>
                     </div>
 
-                    <div class="p-6 rounded-3xl bg-slate-50 border border-slate-100 space-y-3">
-                        <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold">
-                            <MessageSquare class="w-6 h-6 text-emerald-700" />
-                        </div>
-                        <h3 class="font-bold text-sm text-slate-900">Chat Langsung Real-time</h3>
+                    <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 space-y-1.5 sm:space-y-2">
+                        <span class="text-xs font-extrabold text-[#145C47] tabular-nums">03</span>
+                        <h3 class="font-bold text-sm text-slate-900">Ambil atau Terima Pesanan</h3>
                         <p class="text-xs text-slate-500 leading-relaxed">
-                            Hubungi pemilik kios kantin atau penjual mahasiswa langsung dalam aplikasi untuk request catatan khusus atau konfirmasi.
-                        </p>
-                    </div>
-
-                    <div class="p-6 rounded-3xl bg-slate-50 border border-slate-100 space-y-3">
-                        <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold">
-                            <ShieldCheck class="w-6 h-6 text-emerald-700" />
-                        </div>
-                        <h3 class="font-bold text-sm text-slate-900">Toko Terverifikasi Sah</h3>
-                        <p class="text-xs text-slate-500 leading-relaxed">
-                            Setiap toko mahasiswa melalui verifikasi kartu identitas dan disetujui administrator inkubator bisnis kampus.
+                            Datang ke kios atau titik antar saat status siap diambil tanpa perlu mengantre lama di kasir.
                         </p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- CTA Banner: Open Store for Students -->
-        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-            <div class="rounded-3xl bg-gradient-to-r from-emerald-900 via-emerald-800 to-teal-900 p-8 sm:p-12 text-white shadow-2xl relative overflow-hidden">
-                <div class="absolute -right-20 -bottom-20 w-80 h-80 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none"></div>
-
-                <div class="max-w-2xl space-y-4 relative z-10">
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-700/80 text-emerald-200 border border-emerald-500/40">
-                        <Sparkles class="w-3.5 h-3.5 text-amber-300" />
-                        Program Kewirausahaan Mahasiswa UIN Bandung
+        <!-- CTA Banner: Open Store -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+            <div class="rounded-3xl bg-[#145C47] p-6 sm:p-10 text-white flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div class="max-w-xl space-y-2">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-200">
+                        Buka Toko di Smart PO
                     </span>
-                    <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
-                        Punya Produk Kuliner atau Kriya? Buka Toko Mahasiswa Anda Sekarang!
+                    <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">
+                        Punya Kios Kantin atau Usaha Kuliner Mahasiswa?
                     </h2>
                     <p class="text-xs sm:text-sm text-emerald-100/90 leading-relaxed">
-                        Dapatkan pasar ribuan mahasiswa, dosen, dan staf UIN SGD Bandung. Kelola kuota Pre-Order, stok harian, dan terima pesanan secara terorganisir.
+                        Kelola sesi Pre-Order, stok harian, dan pesanan masuk lebih rapi untuk menjangkau civitas akademika UIN SGD Bandung.
                     </p>
-                    <div class="pt-2">
-                        <Link
-                            :href="route('store.register')"
-                            class="inline-flex items-center gap-2 px-6 py-3 bg-white text-emerald-900 hover:bg-emerald-50 font-bold text-xs sm:text-sm rounded-2xl shadow-lg transition-transform hover:scale-105"
-                        >
-                            Daftarkan Toko Mahasiswa Gratis
-                            <ArrowRight class="w-4 h-4" />
-                        </Link>
-                    </div>
+                </div>
+
+                <div class="shrink-0">
+                    <Link
+                        :href="route('open-store.create')"
+                        class="inline-flex items-center gap-2 px-5 py-3 bg-white text-[#145C47] hover:bg-emerald-50 font-bold text-xs sm:text-sm rounded-xl shadow-sm transition-colors"
+                    >
+                        <span>Ajukan Buka Toko</span>
+                        <ArrowRight class="w-4 h-4" />
+                    </Link>
                 </div>
             </div>
         </section>
     </AppLayout>
 </template>
-

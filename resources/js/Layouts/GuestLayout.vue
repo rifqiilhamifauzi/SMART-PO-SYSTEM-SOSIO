@@ -1,6 +1,7 @@
 <script setup>
 import { Link } from '@inertiajs/vue3';
-import { UtensilsCrossed, ArrowLeft } from 'lucide-vue-next';
+import { ArrowLeft } from 'lucide-vue-next';
+import BrandLogoIcon from '@/Components/BrandLogoIcon.vue';
 </script>
 
 <template>
@@ -17,8 +18,8 @@ import { UtensilsCrossed, ArrowLeft } from 'lucide-vue-next';
         <!-- Brand Icon & Header -->
         <div class="text-center space-y-2 mb-6">
             <Link :href="route('home')" class="inline-flex items-center gap-2.5 group">
-                <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-emerald-800 to-emerald-600 flex items-center justify-center text-white shadow-lg shadow-emerald-950/20 group-hover:scale-105 transition-transform">
-                    <UtensilsCrossed class="w-6 h-6 text-white" />
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#145C47] to-[#2E8B68] flex items-center justify-center text-white shadow-lg shadow-emerald-950/20 group-hover:scale-105 transition-transform">
+                    <BrandLogoIcon icon-class="w-6 h-6 text-white" />
                 </div>
             </Link>
             <div>
