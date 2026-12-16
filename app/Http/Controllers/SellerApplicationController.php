@@ -24,6 +24,13 @@ class SellerApplicationController extends Controller
     {
         $user = $request->user();
 
+        if (!$user) {
+            $request->session()->put('url.intended', route('open-store.create'));
+
+            return redirect()->route('register')
+                ->with('info', 'Silakan daftar atau masuk dengan akun Google terlebih dahulu untuk membuka toko.');
+        }
+
         // 1. If user is already an approved seller with an active store, redirect to seller dashboard
         if ($user->isSeller() && $user->store && $user->store->status === 'active') {
             return redirect()->route('seller.dashboard')

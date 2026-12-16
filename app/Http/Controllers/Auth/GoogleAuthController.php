@@ -111,7 +111,13 @@ class GoogleAuthController extends Controller
                 ->with('success', "Selamat datang di Dashboard Seller Mahasiswa, {$user->name}!");
         }
 
-        // Default: Regular User / Pembeli -> Homepage Marketplace
+        // Default: Check if user came from Buka Toko flow, otherwise Homepage Marketplace
+        $intended = session()->pull('url.intended');
+        if ($intended === route('open-store.create')) {
+            return redirect()->route('open-store.create')
+                ->with('success', "Selamat datang, {$user->name}! Silakan lengkapi pendaftaran toko Anda.");
+        }
+
         return redirect()->route('home')
             ->with('success', "Selamat datang di Smart PO System, {$user->name}!");
     }

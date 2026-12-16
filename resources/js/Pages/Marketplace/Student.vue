@@ -44,7 +44,7 @@ const resetFilters = () => {
 <template>
     <AppLayout title="Student Marketplace - Wirausaha Mahasiswa UIN Sunan Gunung Djati">
         <!-- Banner Header -->
-        <div class="bg-gradient-to-r from-amber-700 via-amber-600 to-emerald-800 text-white py-12 px-4 sm:px-6 lg:px-8 border-b border-amber-600">
+        <div class="bg-amber-700 text-white py-12 px-4 sm:px-6 lg:px-8 border-b border-amber-800">
             <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-6">
                 <div>
                     <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 text-white text-xs font-semibold mb-2 backdrop-blur-md">
@@ -114,7 +114,7 @@ const resetFilters = () => {
             </div>
 
             <!-- Stores Grid -->
-            <div v-if="stores.data.length > 0" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div v-if="stores.data.length > 0" class="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-5 lg:gap-6">
                 <StoreCard
                     v-for="store in stores.data"
                     :key="store.id"

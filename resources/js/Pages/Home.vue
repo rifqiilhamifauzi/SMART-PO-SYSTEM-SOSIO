@@ -357,7 +357,7 @@ onBeforeUnmount(() => {
                     </Link>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-5">
+                <div class="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-5">
                     <StoreCard
                         v-for="store in canteenStores"
                         :key="store.id"
@@ -387,7 +387,7 @@ onBeforeUnmount(() => {
                 </Link>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-5">
+            <div class="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-5">
                 <StoreCard
                     v-for="store in studentStores"
                     :key="store.id"

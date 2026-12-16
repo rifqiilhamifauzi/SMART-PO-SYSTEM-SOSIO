@@ -1,7 +1,11 @@
 <script setup>
-import { Head, Link } from '@inertiajs/vue3';
+import { computed } from 'vue';
+import { Head, Link, usePage } from '@inertiajs/vue3';
 import GuestLayout from '@/Layouts/GuestLayout.vue';
-import { ShieldCheck, ShoppingBag, Store, CheckCircle2, ArrowRight } from 'lucide-vue-next';
+import { ShieldCheck, ShoppingBag, Store, CheckCircle2, ArrowRight, Info } from 'lucide-vue-next';
+
+const page = usePage();
+const flashInfo = computed(() => page.props.flash?.info);
 </script>
 
 <template>
@@ -21,6 +25,15 @@ import { ShieldCheck, ShoppingBag, Store, CheckCircle2, ArrowRight } from 'lucid
                 <p class="text-xs sm:text-sm text-slate-500 max-w-sm mx-auto leading-relaxed">
                     Satu akun untuk memesan menu kantin kampus dan berbelanja produk mahasiswa tanpa antre.
                 </p>
+            </div>
+
+            <!-- Info Alert when redirected from Buka Toko -->
+            <div
+                v-if="flashInfo"
+                class="p-3.5 bg-amber-50 border border-amber-200 rounded-2xl flex items-start gap-2.5 text-xs text-amber-900 font-medium"
+            >
+                <Info class="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+                <span>{{ flashInfo }}</span>
             </div>
 
             <!-- Primary Action: Continue with Google -->

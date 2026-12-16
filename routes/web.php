@@ -36,8 +36,14 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/canteen', [MarketplaceController::class, 'canteen'])->name('marketplace.canteen');
 Route::get('/student-market', [MarketplaceController::class, 'student'])->name('marketplace.student');
 Route::get('/products', [MarketplaceController::class, 'products'])->name('marketplace.products');
-Route::get('/store/{slug}', [MarketplaceController::class, 'storeDetail'])->name('marketplace.store');
+Route::get('/store/{slug}', [MarketplaceController::class, 'storeDetail'])
+    ->where('slug', '^(?!register$|status$).+')
+    ->name('marketplace.store');
 Route::get('/store/{storeSlug}/product/{productSlug}', [MarketplaceController::class, 'productDetail'])->name('marketplace.product');
+
+// Open Store / Buka Toko entry points (guests redirect cleanly to /register)
+Route::get('/open-store', [SellerApplicationController::class, 'create'])->name('open-store.create');
+Route::get('/store/register', [SellerApplicationController::class, 'create'])->name('store.register');
 
 // Authenticated Routes
 Route::middleware(['auth'])->group(function () {
@@ -77,13 +83,11 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/notifications/{notification}/read', [NotificationController::class, 'markAsRead'])->name('notifications.read');
     Route::post('/notifications/mark-all-read', [NotificationController::class, 'markAllAsRead'])->name('notifications.markAllRead');
 
-    // Open Store / Buka Toko (Khusus role User/Pembeli)
-    Route::get('/open-store', [SellerApplicationController::class, 'create'])->name('open-store.create');
+    // Open Store / Buka Toko (Khusus role User/Pembeli yang sudah login)
     Route::post('/open-store', [SellerApplicationController::class, 'store'])->name('open-store.store');
     Route::get('/open-store/status', [SellerApplicationController::class, 'status'])->name('open-store.status');
 
     // Backward compatible aliases
-    Route::get('/store/register', [SellerApplicationController::class, 'create'])->name('store.register');
     Route::post('/store/register', [SellerApplicationController::class, 'store'])->name('store.register.post');
     Route::get('/store/status', [SellerApplicationController::class, 'status'])->name('store.status');
 
