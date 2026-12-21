@@ -26,8 +26,14 @@ class AdminUserController extends Controller
             });
         }
 
-        if ($role && in_array($role, ['admin', 'seller', 'buyer'])) {
-            $query->where('role', $role);
+        if ($role && in_array($role, ['super_admin', 'admin', 'seller_store', 'seller_student', 'seller', 'user', 'buyer'])) {
+            if ($role === 'super_admin') {
+                $query->whereIn('role', ['super_admin', 'admin']);
+            } elseif ($role === 'user') {
+                $query->whereIn('role', ['user', 'buyer']);
+            } else {
+                $query->where('role', $role);
+            }
         }
 
         $users = $query->paginate(15)->withQueryString();
@@ -44,7 +50,7 @@ class AdminUserController extends Controller
     public function updateRole(Request $request, User $user): RedirectResponse
     {
         $validated = $request->validate([
-            'role' => 'required|in:admin,seller,buyer',
+            'role' => 'required|in:super_admin,admin,seller_store,seller_student,seller,user,buyer',
         ]);
 
         $user->update($validated);

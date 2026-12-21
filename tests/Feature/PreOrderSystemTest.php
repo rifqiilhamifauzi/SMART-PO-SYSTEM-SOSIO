@@ -138,8 +138,12 @@ class PreOrderSystemTest extends TestCase
 
     public function test_cart_and_checkout_flow(): void
     {
-        $buyer = User::where('email', 'buyer@preorder.test')->first() ?? User::where('role', 'buyer')->first();
-        $product = Product::where('is_available', true)->first();
+        $buyer = User::whereIn('role', ['buyer', 'user'])->first() ?? User::factory()->create(['role' => 'user']);
+        $product = Product::where('is_available', true)
+            ->where(function ($q) {
+                $q->where('is_unlimited_stock', true)->orWhere('stock', '>=', 2);
+            })
+            ->first();
 
         $this->assertNotNull($buyer);
         $this->assertNotNull($product);

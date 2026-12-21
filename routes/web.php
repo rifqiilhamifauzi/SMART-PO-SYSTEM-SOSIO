@@ -36,14 +36,16 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/canteen', [MarketplaceController::class, 'canteen'])->name('marketplace.canteen');
 Route::get('/student-market', [MarketplaceController::class, 'student'])->name('marketplace.student');
 Route::get('/products', [MarketplaceController::class, 'products'])->name('marketplace.products');
-Route::get('/store/{slug}', [MarketplaceController::class, 'storeDetail'])
-    ->where('slug', '^(?!register$|status$).+')
-    ->name('marketplace.store');
-Route::get('/store/{storeSlug}/product/{productSlug}', [MarketplaceController::class, 'productDetail'])->name('marketplace.product');
 
 // Open Store / Buka Toko entry points (guests redirect cleanly to /register)
 Route::get('/open-store', [SellerApplicationController::class, 'create'])->name('open-store.create');
 Route::get('/store/register', [SellerApplicationController::class, 'create'])->name('store.register');
+
+// Store & Product Detail Routes (specific routes declared before wildcard {slug})
+Route::get('/store/{storeSlug}/product/{productSlug}', [MarketplaceController::class, 'productDetail'])->name('marketplace.product');
+Route::get('/store/{slug}', [MarketplaceController::class, 'storeDetail'])
+    ->where('slug', '^(?!register$|status$)[^/]+$')
+    ->name('marketplace.store');
 
 // Authenticated Routes
 Route::middleware(['auth'])->group(function () {

@@ -86,9 +86,10 @@ const deleteUser = (user) => {
                         class="text-xs rounded-xl border border-slate-200 py-1.5 px-3 focus:outline-none focus:border-purple-600 w-full sm:w-auto"
                     >
                         <option value="">Semua Role</option>
-                        <option value="admin">Administrator</option>
-                        <option value="seller">Penjual (Seller)</option>
-                        <option value="buyer">Pembeli (Buyer)</option>
+                        <option value="super_admin">Super Admin</option>
+                        <option value="seller_store">Seller Kantin</option>
+                        <option value="seller_student">Seller Mahasiswa</option>
+                        <option value="user">User / Pembeli</option>
                     </select>
 
                     <button
@@ -141,11 +142,15 @@ const deleteUser = (user) => {
                                     <select
                                         :value="u.role"
                                         @change="updateRole(u, $event.target.value)"
-                                        class="text-xs font-bold py-1 px-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-purple-600 capitalize bg-slate-50"
+                                        class="text-xs font-bold py-1 px-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-purple-600 bg-slate-50"
                                     >
-                                        <option value="admin">Administrator</option>
-                                        <option value="seller">Penjual</option>
-                                        <option value="buyer">Pembeli</option>
+                                        <option value="super_admin">Super Admin</option>
+                                        <option value="seller_store">Seller Kantin</option>
+                                        <option value="seller_student">Seller Mahasiswa</option>
+                                        <option value="user">User / Pembeli</option>
+                                        <option v-if="['admin', 'seller', 'buyer'].includes(u.role)" :value="u.role">
+                                            {{ u.role }}
+                                        </option>
                                     </select>
                                 </td>
 
